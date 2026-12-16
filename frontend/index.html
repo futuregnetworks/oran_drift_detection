@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Continuous Operation Drift Monitor</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body >
+		<div class="innerbody">
+			<h1 class="driftheading">Continuous Model Drift Monitoring Dashboard</h1>
+			<div class="section canvas-class shadow">
+				<canvas id="liveChart" style="max-width:80%;margin:0 auto;"  width="1000" height="500"></canvas>
+			</div>
+			<div class="section whitebg actuals canvas-class pred shadow">
+				<h2>Actual Values</h2>
+				<pre id="actuals">Loading...</pre>
+			</div>
+			<div class="section whitebg canvas-class predictions shadow">
+				<h2>Predicted Values</h2>
+				<pre id="predictions">Loading...</pre>
+			</div>
+			<div class="section whitebg drift canvas-class shadow">
+				<h2>Drift Detection</h2>
+				<div id="drift-result">Waiting for data...</div>
+			</div>
+			<div class="section whitebg canvas-class retrain shadow">
+				<!--<h2>Retraining</h2>
+					<button id="trigger-retrain" disabled>Trigger Retrain</button>-->
+				<div id="retrain-status">Idle</div>
+			</div>
+			<div class="section script-btn canvas-class shadow">
+				<h2 class="text-2xl inner-script-btn">Script Runner</h2>
+				<div class="scriptbtn">
+					<!-- Buttons for running and stopping scripts -->
+					<div><button onclick="streamLogs('xapp')" class="runbtn">Run xapp_script.sh</button></div>
+					<div><button onclick="streamLogs('cu')" class="runbtn">Run cu_script.sh</button></div>
+					<div><button onclick="streamLogs('du')" class="runbtn">Run du_script.sh</button></div>
+					<div><button onclick="streamLogs('ue')" class="runbtn">Run ue_script.sh</button></div>
+					<div><button onclick="streamLogs('ul')" class="runbtn">Run ulscript.sh</button></div>
+					<div><button onclick="streamLogs('kpimon')" class="runbtn">Run real_time_kpimon.sh</button></div>
+					<div><button onclick="stopScript('xapp')" class="stopbtn">Stop xapp_script.sh</button></div>
+					<div><button onclick="stopScript('cu')" class="stopbtn">Stop cu_script.sh</button></div>
+					<div><button onclick="stopScript('du')" class="stopbtn">Stop du_script.sh</button></div>
+					<div><button onclick="stopScript('ue')" class="stopbtn">Stop ue_script.sh</button></div>
+					<div><button onclick="stopScript('ul')" class="stopbtn">Stop ulscript.sh</button></div>
+					<div><button onclick="stopScript('kpimon')" class="stopbtn">Stop real_time_kpimon.sh</button></div>
+				</div>
+				<h3 class="livelogs">Live Logs:</h3>
+				<pre id="logs">Logs will appear here...</pre>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+		<script src="config.js"></script>
+		<script type="module" src="script.js"></script>
+		<script>
+			let currentEventSource = null;
+			
+			       function streamLogs(script) {
+			           if (currentEventSource) {
+			               currentEventSource.close();
+			           }
+			           const logBox = document.getElementById('logs');
+			           logBox.textContent = `Starting ${script}...\n`;
+			
+			           currentEventSource = new EventSource(`${window.APP_CONFIG.SCRIPT_RUNNER_URL}/logs/${script}`);
+			           currentEventSource.onmessage = event => {
+			               logBox.textContent += event.data + '\n';
+			               logBox.scrollTop = logBox.scrollHeight;
+			           };
+			           currentEventSource.onerror = () => {
+			               logBox.textContent += '\n[Log stream ended]\n';
+			               currentEventSource.close();
+			               currentEventSource = null;
+			           };
+			       }
+			
+			       /**
+			        * Sends a request to stop a running script.
+			        * @param {string} script The name of the script to stop.
+			        */
+			       function stopScript(script) {
+			           fetch(`${window.APP_CONFIG.SCRIPT_RUNNER_URL}/stop/${script}`, { method: 'POST' })
+			               .then(response => response.text())
+			               .then(data => {
+			                   const logBox = document.getElementById('logs');
+			                   logBox.textContent += `\n${data}\n`;
+			                   logBox.scrollTop = logBox.scrollHeight;
+			                   // Optionally close the event source after a short delay
+			                   setTimeout(() => {
+			                       if (currentEventSource) {
+			                           currentEventSource.close();
+			                           currentEventSource = null;
+			                       }
+			                   }, 1000);
+			               })
+			               .catch(err => {
+			                   const logBox = document.getElementById('logs');
+			                   logBox.textContent += `\n[ERROR] Error stopping script: ${err}\n`;
+			                   logBox.scrollTop = logBox.scrollHeight;
+			               });
+			       }
+		</script>
+	</body>
+</html>

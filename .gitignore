@@ -1,0 +1,28 @@
+# secrets / local config
+.env
+frontend/config.js
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# node
+node_modules/
+
+# build artefacts / large binaries
+ran/docker/gnb
+ran/docker/srscu
+ran/docker/srsdu
+*.log
+
+# full external datasets (see datasets/README.md)
+datasets/spotlight/full/
+datasets/tractor/
+*.pt
+
+# OS
+.DS_Store
+Thumbs.db

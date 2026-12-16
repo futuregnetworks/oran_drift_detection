@@ -1,0 +1,85 @@
+f1ap:
+  cu_cp_addr: 127.0.10.1                    # The address of CU-CP
+  bind_addr: 127.0.0.1
+#  cu_cp_addr: 10.53.1.11                    # The address of CU-CP
+#  bind_addr: 10.230.4.50
+
+f1u:
+  socket:
+    -
+      bind_addr: 127.0.0.1
+#      bind_addr: 10.53.1.10
+#      bind_addr: 10.230.4.50
+
+ru_sdr:
+  #device_driver: uhd
+  device_driver: zmq
+  #device_args: type=b200,num_recv_frames=64,num_send_frames=64
+  device_args: tx_port=tcp://127.0.0.1:20010,rx_port=tcp://127.0.0.1:20011 # Optionally pass arguments to the selected RF driver.
+#  device_args: tx_port=tcp://10.230.4.50:20010,rx_port=tcp://10.230.4.50:20011,base_srate=23.04e6 # Optionally pass arguments to the selected RF driver.
+  srate: 23.04
+  #otw_format: sc12
+  tx_gain: 80
+  rx_gain: 40
+
+cell_cfg:
+  dl_arfcn: 368500
+  band: 3
+  channel_bandwidth_MHz: 20
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  pdcch:
+    common:
+      ss0_index: 0                  # Set search space zero index to match srsUE capabilities
+      coreset0_index: 12            # Set search CORESET Zero index to match srsUE capabilities
+    dedicated:
+      ss2_type: common              # Search Space type, has to be set to common
+      dci_format_0_1_and_1_1: false # Set correct DCI format (fallback)
+  prach:
+    prach_config_index: 1           # Sets PRACH config to match what is expected by srsUE
+  pdsch:
+    mcs_table: qam64                # Sets PDSCH MCS to 64 QAM
+  pusch:
+    mcs_table: qam64                # Sets PUSCH MCS to 64 QAM
+
+
+e2:
+  enable_du_e2: true                # Enable DU E2 agent (one for each DU instance)
+  e2sm_kpm_enabled: true            # Enable KPM service module
+  e2sm_rc_enabled: true             # Enable RC service module
+  addr: 10.0.2.10
+#  addr: 10.230.4.42
+#  addr: 10.240.60.159                 # RIC IP address
+#  bind_addr: 10.230.4.42
+#  bind_addr: 127.0.0.1
+  port: 36421                       # RIC port
+
+#pcap:
+#  e2ap_enable: true                              # Set to true to enable E2AP PCAPs.
+#  e2ap_du_filename: /tmp/gnb_du_e2ap.pcap        # Path where the DU E2AP PCAP is stored.
+#  e2ap_cu_cp_filename: /tmp/gnb_cu_cp_e2ap.pcap  # Path where the CU-CP E2AP PCAP is stored.
+#  e2ap_cu_up_filename: /tmp/gnb_cu_up_e2ap.pcap  # Path where the CU-UP E2AP PCAP is stored.
+
+#metrics:
+#  rlc_json_enable: 1                # Enable RLC metrics reporting (need to deliver measurements to E2SM_KPM service model)
+#  rlc_report_period: 1000           # Set reporting period to 1s
+
+metrics:
+  autostart_stdout_metrics: false
+  enable_log: false
+  enable_json: false
+
+  periodicity:
+    du_report_period: 1000
+#    cu_up_report_period: 1000
+#    cu_cp_report_period: 1000
+
+  layers:
+    enable_ru: false
+    enable_sched: true
+    enable_rlc: true
+    enable_mac: true
+#    enable_pdcp: false
+    enable_du_low: false
