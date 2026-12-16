@@ -1,0 +1,171 @@
+#Command to run the xApp (oranscric)
+root@snsrl:/home/snsrl/oran-sc-ric# docker compose up
+
+WARN[0000] /home/snsrl/oran-sc-ric/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to python_xapp_runner, ric_appmgr, ric_dbaas, ric_e2mgr, ric_e2term, ric_rtmgr_sim, ric_submgr
+ric_rtmgr_sim  | 2025/08/04 09:36:25 Server started on port 12020
+ric_appmgr     | cp: cannot stat '/opt/ric/certificates/*': No such file or directory
+ric_e2mgr      | {"ts":1754300185128,"crit":"INFO","id":"e2mgr","mdc":{"CONTAINER_NAME":"ric_e2mgr","HOST_NAME":"ric_e2mgr_host","PID":"1","POD_NAME":"e2mgr_pod","SERVICE_NAME":"ric_e2mgr_service","SYSTEM_NAME":"oran_sc_ric","e2mgr":"0.2.2","time":"2025-08-04T09:36:25Z"},"msg":"#app.main - Configuration {logging.logLevel: debug, http.port: 3800, rmr: { port: 3801, maxMsgSize: 65536}, routingManager.baseUrl: http://10.0.2.15:12020/ric/v1/handles/, notificationResponseBuffer: 100, bigRedButtonTimeoutSec: 5, maxRnibConnectionAttempts: 3, rnibRetryIntervalMs: 10, keepAliveResponseTimeoutMs: 4500, keepAliveDelayMs: 1500, e2tInstanceDeletionTimeoutMs: 15000,e2ResetTimeOutSec: 10,globalRicId: { ricId: AACCE, mcc: 001, mnc: 01}, rnibWriter: { stateChangeMessageChannel: RAN_CONNECTION_STATUS_CHANGE, ranManipulationChannel: RAN_MANIPULATION}"}
+ric_e2mgr      | {"ts":1754300185128,"crit":"INFO","id":"e2mgr","mdc":{"CONTAINER_NAME":"ric_e2mgr","HOST_NAME":"ric_e2mgr_host","PID":"1","POD_NAME":"e2mgr_pod","SERVICE_NAME":"ric_e2mgr_service","SYSTEM_NAME":"oran_sc_ric","e2mgr":"0.2.2","time":"2025-08-04T09:36:25Z"},"msg":"Using config file: /opt/E2Manager/resources/configuration.yaml\n"}
+ric_appmgr     | 2025/08/04 09:36:25 Using config file: /opt/ric/config/appmgr.yaml
+ric_e2term     | 1754300185149 1/RMR [INFO] ric message routing library on SI95 p=38000 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+ric_dbaas      | 1:C 04 Aug 2025 09:36:25.152 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+ric_dbaas      | 1:C 04 Aug 2025 09:36:25.152 # Redis version=6.2.14, bits=64, commit=00000000, modified=0, pid=1, just started
+ric_dbaas      | 1:C 04 Aug 2025 09:36:25.152 # Configuration loaded
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.152 * monotonic clock: POSIX clock_gettime
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.152 * Running mode=standalone, port=6379.
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.152 # Server initialized
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.152 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * Module 'exstrings' loaded from /usr/local/libexec/redismodule/libredismodule.so
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * Loading RDB produced by version 6.2.14
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * RDB age 14 seconds
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * RDB memory usage when created 0.81 Mb
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 # Done loading RDB, keys loaded: 6, keys expired: 0.
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * DB loaded from disk: 0.000 seconds
+ric_dbaas      | 1:M 04 Aug 2025 09:36:25.153 * Ready to accept connections
+ric_e2mgr      | redis: got 7 elements in COMMAND reply, wanted 6
+ric_e2mgr      | 1754300185155 1/RMR [INFO] ric message routing library on SI95 p=tcp:3801 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+ric_appmgr     | redis: got 7 elements in COMMAND reply, wanted 6
+ric_appmgr     | 2025/08/04 09:36:25 Serving app manager at http://[::]:8080
+ric_submgr     | {"ts":1754300185351,"crit":"INFO","id":"submgr","mdc":{"time":"2025-08-04T09:36:25"},"msg":"Using config file: /opt/config/submgr-config.yaml"}
+ric_submgr     | redis: got 7 elements in COMMAND reply, wanted 6
+ric_submgr     | redis: got 7 elements in COMMAND reply, wanted 6
+ric_submgr     | redis: got 7 elements in COMMAND reply, wanted 6
+ric_submgr     | redis: got 7 elements in COMMAND reply, wanted 6
+ric_submgr     | 1754300185361 1/RMR [INFO] ric message routing library on SI95 p=4560 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+ric_submgr     | 2025/08/04 09:36:25 Serving xapp framework at http://[::]:8088
+ric_rtmgr_sim  | 2025/08/04 09:36:26 POST /ric/v1/handles/e2t  body: {"E2TAddress":"10.0.2.10:38000"} elapsed: 27.371µs
+ric_submgr     | RMR is ready now ...
+ric_rtmgr_sim  | 2025/08/04 09:36:37 POST /ric/v1/handles/associate-ran-to-e2t  body: [{"E2TAddress":"10.0.2.10:38000","ranNamelist":["gnbd_001_001_00019b_0"]}] elapsed: 25.422µs
+ric_rtmgr_sim  | 2025/08/04 09:36:50 POST /ric/v1/handles/xapp-subscription-handle  body: {"address":"10.0.2.20","port":4562,"subscription_id":1} elapsed: 12.275µs
+ric_rtmgr_sim  | 2025/08/04 09:38:05 DELETE /ric/v1/handles/xapp-subscription-handle  body: {"address":"10.0.2.20","port":4562,"subscription_id":1} elapsed: 62.933µs
+ric_rtmgr_sim  | 2025/08/04 09:38:14 POST /ric/v1/handles/dissociate-ran  body: [{"E2TAddress":"10.0.2.10:38000","ranNamelist":["gnbd_001_001_00019b_0"]}] elapsed: 31.892µs
+
+
+
+
+
+#Commands to run CU:
+root@snsrl:/home/snsrl/srsRAN_main/srsRAN_Project/build/apps/cu# sudo ./srscu -c ./cu_zmq.yaml 
+
+--== srsRAN CU (commit d90cd4e26d) ==--
+
+N2: Connection to AMF on 10.230.4.41:38412 completed
+F1-C: Listening for new connections on 127.0.10.1:38472...
+==== CU started ===
+Type <h> to view help
+
+
+#Commands to run DU
+root@snsrl:/home/snsrl/srsRAN_main/srsRAN_Project/build/apps/du# sudo ./srsdu -c ./du_zmq.yaml  e2 --addr="10.0.2.10" --bind_addr="10.230.4.42"
+
+--== srsRAN DU (commit d90cd4e26d) ==--
+
+Lower PHY in executor blocking mode.
+Available radio types: zmq.
+Cell pci=1, bw=20 MHz, 1T1R, dl_arfcn=368500 (n3), dl_freq=1842.5 MHz, dl_ssb_arfcn=368410, ul_freq=1747.5 MHz
+
+F1-C: Connection to CU-CP on 127.0.10.1:38472 completed
+E2AP: Connection to Near-RT-RIC on 10.0.2.10:36421 completed
+==== DU started ===
+Type <h> to view help
+t
+
+          |--------------------DL---------------------|-------------------------UL----------------------------------
+ pci rnti | cqi  ri  mcs  brate   ok  nok  (%)  dl_bs | pusch  rsrp  ri  mcs  brate   ok  nok  (%)    bsr     ta  phr
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   183k   42    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    26k   20    0   0%      0 |  42.8   ovl   1   28   183k   42    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   187k   43    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    26k   20    0   0%      0 |  42.8   ovl   1   28   187k   43    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   183k   42    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    26k   20    0   0%      0 |  42.8   ovl   1   28   187k   43    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   187k   43    0   0%     10   520n  n/a
+   1 4601 |  15 1.0   27    26k   20    0   0%      0 |  42.8   ovl   1   28   178k   41    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   187k   43    0   0%     10   520n  n/a
+   1 4601 |  15 1.0   27    26k   20    0   0%      0 |  42.8   ovl   1   28   183k   42    0   0%      0   520n  n/a
+   1 4601 |  15 1.0   27    28k   22    0   0%      0 |  42.8   ovl   1   28   191k   44    0   0%     10   520n  n/a
+
+
+
+#Commands to run UE
+
+root@snsrl:/home/snsrl/srsRAN_main/srsRAN_4G/build/srsue/src# sudo ./srsue ue_zmq.conf 
+Active RF plugins: libsrsran_rf_zmq.so
+Inactive RF plugins: 
+Reading configuration file ue_zmq.conf...
+
+Built in Release mode using commit ec29b0c1f on branch master.
+
+Opening 1 channels in RF device=zmq with args=tx_port=tcp://127.0.0.1:20011,rx_port=tcp://127.0.0.1:20010,base_srate=23.04e6
+Supported RF device list: zmq file
+CHx base_srate=23.04e6
+Current sample rate is 1.92 MHz with a base rate of 23.04 MHz (x12 decimation)
+CH0 rx_port=tcp://127.0.0.1:20010
+CH0 tx_port=tcp://127.0.0.1:20011
+Current sample rate is 23.04 MHz with a base rate of 23.04 MHz (x1 decimation)
+Current sample rate is 23.04 MHz with a base rate of 23.04 MHz (x1 decimation)
+Waiting PHY to initialize ... done!
+Attaching UE...
+Random Access Transmission: prach_occasion=0, preamble_index=0, ra-rnti=0x39, tti=174
+Random Access Complete.     c-rnti=0x4601, ta=0
+RRC Connected
+PDU Session Establishment successful. IP: 10.45.0.15
+RRC NR reconfiguration successful.
+
+
+
+
+#command to trace the output in xapp
+root@snsrl:/home/snsrl/oran-sc-ric/xApps/python# docker-compose exec python_xapp_runner ./kpm_mon_xapp.py --metrics=DRB.UEThpDl,DRB.UEThpUl --kpm_report_style=5
+WARN[0000] /home/snsrl/oran-sc-ric/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+1754299041410 33/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+INFO: Subscription for E2SM_KPM Report Service Style 5 requires at least two UE IDs -> add dummy UeID: 1
+Subscribe to E2 node ID: gnbd_001_001_00019b_0, RAN func: e2sm_kpm, Report Style: 5, UE_ids: [0, 1], metrics: ['DRB.UEThpDl', 'DRB.UEThpUl']
+Successfully subscribed with Subscription ID:  30ofrGPGbd7f8rjbNwTzsme24Hj
+Received Subscription ID to E2EventInstanceId mapping: 30ofrGPGbd7f8rjbNwTzsme24Hj -> 4
+{'response': 'OK', 'status': 200, 'payload': '{}', 'ctype': 'application/json', 'attachment': None, 'mode': 'plain'}
+10.0.2.13 - - [04/Aug/2025 09:17:22] "POST /ric/v1/subscriptions/response HTTP/1.1" 200 -
+
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 4, KPM Report Style: 5
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2025-08-04 09:17:23
+-Measurements Data:
+--UE_id: 0
+---granulPeriod: 1000
+---Metric: DRB.UEThpDl, Value: [8.0]
+---Metric: DRB.UEThpUl, Value: [8.0]
+
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 4, KPM Report Style: 5
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2025-08-04 09:17:24
+-Measurements Data:
+--UE_id: 0
+---granulPeriod: 1000
+---Metric: DRB.UEThpDl, Value: [7.0]
+---Metric: DRB.UEThpUl, Value: [8.0]
+
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 4, KPM Report Style: 5
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2025-08-04 09:17:25
+-Measurements Data:
+--UE_id: 0
+---granulPeriod: 1000
+---Metric: DRB.UEThpDl, Value: [8.0]
+---Metric: DRB.UEThpUl, Value: [8.0]
+
+
+
+# To see the above throughputs we have to ping from the UE and CN using these commands:
+
+# To ping the CN from the UE we have to type this command in the terminal
+
+snsrl@snsrl:~$ ping -i 0.1 10.45.0.1
+or using iperf command  iperf -c 10.45.0.1 -u -b 20M -i 1 -t 60
+
+# To ping the UE from the CN we have to type this command in the terminal(ip_address of UE: 10.45.0.15)
+
+snsrl@snsrl:~$ ping -i 0.1 10.45.0.15
+
+
+
+

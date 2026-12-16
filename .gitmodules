@@ -1,0 +1,18 @@
+[submodule "external/srsRAN_Project"]
+	path = external/srsRAN_Project
+	url = https://github.com/srsran/srsRAN_Project.git
+[submodule "external/srsRAN_4G"]
+	path = external/srsRAN_4G
+	url = https://github.com/srsran/srsRAN_4G.git
+[submodule "external/libzmq"]
+	path = external/libzmq
+	url = https://github.com/zeromq/libzmq.git
+[submodule "external/czmq"]
+	path = external/czmq
+	url = https://github.com/zeromq/czmq.git
+[submodule "external/oran-sc-ric"]
+	path = external/oran-sc-ric
+	url = https://github.com/srsran/oran-sc-ric.git
+[submodule "external/TRACTOR"]
+	path = external/TRACTOR
+	url = https://github.com/genesys-neu/TRACTOR.git

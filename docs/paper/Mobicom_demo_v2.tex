@@ -1,0 +1,145 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{tabularx}
+\usepackage[pdftex]{graphicx} %for embedding images
+%\usepackage{devanagari}
+\usepackage{setspace}
+\usepackage{xspace}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{xcolor}
+\usepackage{algorithmicx,algpseudocode}
+\usepackage{amsmath}
+\usepackage{comment}
+\usepackage{url} 
+\usepackage{makecell}
+\usepackage{multirow} % Add this to your preamble
+\renewcommand\theadfont{\bfseries}
+\usepackage{array, booktabs, caption}
+%\hypersetup{bookmarks=false}
+
+
+\begin{document}
+
+\title{Automated AI/ML Drift Management in O-RAN}
+
+
+
+% \author{\IEEEauthorblockN{
+% \IEEEauthorrefmark{1},
+% \IEEEauthorrefmark{2},
+% \IEEEauthorrefmark{2},
+% \IEEEauthorrefmark{2},
+% \IEEEauthorrefmark{4}, 
+% \IEEEauthorrefmark{1}
+% }
+% \IEEEauthorblockA{
+% \IEEEauthorrefmark{1}Indian Institute of Technology Dharwad, Dharwad, India;\\
+% % \IEEEauthorrefmark{5}Indian Institute of Technology Hyderabad, Hyderabad, India
+% \\
+% Email: k.kondepu@iitdh.ac.in}
+% }
+
+
+% make the title area
+\maketitle
+
+\begin{abstract}
+
+Beyond 5G (B5G) networks leverage open and disaggregated Radio Access Networks (O-RAN) to deliver high-speed, low-latency services across diverse use cases. 
+However, the dynamic nature of user traffic causes Artificial Intelligence (AI)/ Machine Learning (ML) models in RAN Intelligent Controllers (RICs) to experience performance drift, leading to inefficient resource allocation and potential service level agreements (SLA) violations. 
+This demo presents a  drift detection and adaptation framework for O-RAN, leveraging automated real-time data collection from open interfaces and intelligent controllers, Near-RT and Non-RT RICs. 
+Our system monitors network performance to identify drift with minimal data and computation, then adapts by either retraining the  model or replacing with the available pre-trained model. 
+This approach improves reliability, agility, and automation in multi-vendor B5G deployments by means of drift detection and resolution.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+Open RAN,
+Beyond 5G network services,
+RIC control loops,
+AI/ML,
+Drift handling
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+
+In Beyond 5G (B5G),network operators aim to deliver a greater range of services that feature higher speeds, lower latency, and large numbers of connected devices~\cite{polese2023understanding}. 
+To accommodate these requirements, the Next Generation Radio Access Network (NG-RAN) introduces the aspects of virtualization and cloud-native architecture which enables multi-vendor ecosystem. 
+Industry groups such as the Open and Intelligent Radio Access Networks (O-RAN) alliance, Telecom Infra Project (TIP), O-RAN Policy Coalition, and Small Cell Forum promote open and disaggregated RAN architectures to foster innovation and flexibility in B5G networks.
+
+Even though these advancements provide enormous potential for performance optimization, they also introduce a significant challenge: model drift.
+Traditionally, AI/ML models are trained on historical or observed data, and the model performance depends  on the observed data.
+However, in real-time deployments, changes in the relationship between the observed and the incoming user data traffic often result in AI/ML model performance degradation which often called drift.
+Drift occurs frequently in various applications, but it has a particularly significant impact in B5G networks.
+Drift occurrence in B5G networks is driven by several factors such as the advent of unseen or new user data traffic, highly dynamic user service demands from users, new network service requirements, changes in KPI definitions over the time, software upgrades, change in network infrastructure, changes in environmental factors, and many other.
+
+
+In \cite{al2020prediction}, drift is identified when AI/ML model performance metrics like accuracy, F1-score, recall, and precision exceed a predefined threshold. In \cite{lu2018learning} covers various drift detection techniques, including the Drift Detection Method (DDM), Early Drift Detection Method (EDDM), and other approaches based on the AI/ML model's online error rate. In \cite{zhang2023concept}, the fisher score—a statistical measure capturing variation in specific features—is used for drift detection instead of relying on the model’s online error rate.  Another method \cite{lu2018learning} discussed in detects drift by monitoring shifts in incoming user data using descriptive statistics such as data range, mean, mode, median, standard deviation, and variance. The author in \cite{JAIN2022116510}, introduces a hybrid approach that tracks both the error rate and changes in the incoming data. These all methods require large data samples and high computational resources and also  prone to false positives causing the over usage of resources and SLA breaches. 
+
+Yet, effectively adapting to user traffic variations once drift occurs remains essential.
+The impact of drift is particularly severe in B5G networks,it is not enough to simply detect drift—effective adaptation is necessary. Adaptation mechanisms, such as model retraining or model replacement, are required to restore the accuracy of AI/ML models and maintain optimal network performance.
+
+In this demo, we present an advanced drift handling framework designed for O-RAN environments. This system integrates both real-time drift detection as well as adaptation. Leveraging automated Real time data collection from open interfaces and intelligent controllers (Near-RT and Non-RT RIC), our framework identifies performance degradation which specify drift  occurrence.
+Once drift is detected, our framework dynamically selects and implements the appropriate adaptation strategy, rapidly retraining models when sudden drift occurred, or automatically replacing the trained models for incremental drift.Through this approach, we demonstrate how the integration of real-time drift detection with automated adaptation can significantly improve the resilience and efficiency of AI/ML models in B5G networks, enabling operators to maintain optimal performance despite evolving user traffic and environmental conditions.
+
+
+\section{System Model}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+    \centering
+    \vspace{-0.5em}
+    \includegraphics[width=0.95\linewidth]{system_model2.pdf}
+    \caption{O-RAN Architecture for Drift Handling Framework.}
+    \label{fig1}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Figure \ref{fig1} shows the O-RAN architecture, which incorporates the O-RAN architecture into the two types of RIC, the Near-RT RIC and the Non-RT RIC, so that B5G networks may be optimized autonomously at various time scales with the assistance of AI/ML technologies. 
+These RICs provide more granular control and optimization of resource allocation at various operational levels by managing the RAN through Non-RT Applications (\emph{rApp}), Near-RT Applications (\emph{xApp}).
+The Non-RT RIC, part of the Service Management and Orchestration (SMO) framework, is responsible for the AI/ML model life-cycle management: data collection, preparation, training, and deployment, as well as continuous monitoring of \emph{x/rApps}. The Near RT RIC provide near-real-time control, optimization and monitoring of O-CU and O-DU nodes via \emph{xApps}~\cite{polese2023understanding}. 
+
+With the O-RAN design, standardized interfaces have been important in enacting interoperability, flexible control, and efficient management of RAN components. The E2 interface establishes the connection between the Near-RT RIC, O-DU and O-CU enabling low-latency, real-time transmission of data and transport of control commands to maximize the performance of the network. The A1 interface acts as a policy and intelligence pathway between the Non-RT RIC and the Near-RT RIC, allowing the long-term policies, operational guidance, and AI/ML models that develop and deepen the decision-making capacity of the Near-RT RIC to be delivered. O1 interface gives management and orchestration to the path that goes between the Non-RT RIC to all elements of the RAN (O-DU, O-CU, O-RU), allowing a configuration, performance monitoring and network management in all these elements. Together, these interfaces provide for seamless flow of information across the O-RAN ecosystem between real-time control, policy-based optimization and network management.
+
+The O-RAN Alliance Work Group 2 standardizes a structured AI/ML workflow of the Non-RT RIC that consists of six essential elements: data collection, data preparation, model training, model management, model inference and continuous operation~\cite{oran_wg2_aiml_2021}. 
+Data collection is a process by which the metrics and data in the O-RAN interfaces are gathered and saved as datasets in the influxDB. Data preparation occurs in an ETL (extract-transform-load) process which entails extracting data sources stored in storage repositories such as buckets, volumes, and data lakes, transforming it by cleaning and structuring and loading the data into target environments. During the model training, the chosen ML model is being trained, evaluated, and validated to guarantee accuracy and reliability. This itself can be enhanced by optimizing the hyperparameters of the model. Model management is a service where trained models are stored in a centralized model catalog and deployed to the inference host. The models can be packaged with the appropriate artifacts and metadata and all supporting information needed to deploy, replicate and update in the future. 
+
+The continuous operation component facilitate the continuous enhancement of AI/ML models over the AI/ML workflow lifecycle. It is the component that monitors the performance of all other workflow components by continuously monitoring on the processes and the models performance. It gathers feedbacks of the system and evoke the needed steps including re-training and replacement of models on the basis of the results it observes, thus facilitating the adaptive and efficient incorporation of AI/ML.
+
+
+\section{Demonstrations}
+
+Figure \ref{fig2} depicts the demo setup. This demonstration incorporates an srsRAN implementation which includes srsCU, srsDU, srsUE and Open5GS. The core network is Open5GS, an open-source 5G Core Network implementation. The O-RAN Software Community (SC) Near-RT RIC is an open-source software platform that is aligned with the architecture and specifications developed in the O-RAN Alliance working groups. The O-RAN SC RIC (i-release) is the Near-RT RIC deployed as a multi-container application. The srsCU is connected with the core network, whereas the srsDU establishes the connection with the O-RAN SC RIC, as well as the srsCU. The srsUE establishes the connection with the srsDU over-the-air using ZeroMQ (ZMQ), a virtualized radio interface that allows emulating the Radio Frequency (RF) communication without using physical RF hardware. The UE keeps the iperf session going on so as to generate the traffic. The RIC side implements the Key Performance Measurement Monitoring (\emph{KPM-MON xApp}), which collects the real-time performance data, including downlink throughput, uplink throughput, every second using the E2 interface. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t!]
+    \centering
+    \vspace{-0.5em}
+    \includegraphics[width=1.0\columnwidth]{hardware_setup.jpeg}
+    \caption{Demo Setup}
+    \label{fig2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+The Non-RT RIC hosts the Kubernetes (K8s) setup for the AI/ML workflow in the O-RAN environment, which was designed following the O-RAN Software Community AIML Framework guidelines, emphasizing modularity, scalability, and robustness. The deployment was carried out in the Ubuntu 24.04 step servers having hardware resources of 22 CPU cores, 64 GB RAM, and enough storage to serve AI/ML workload and containerized network. The Non-RT RIC runs the AI/ML Framework (L release), providing the latest features and enhancements for managing AI/ML lifecycle, including model training, retraining, data ingestion, and drift detection within the Open RAN architecture. Based on the real-time dataset, we pre-processed the dataset and trained an LSTM (Long Short-Term Memory) model, which is suitable for the sequential and time-series information. Once it has been trained and validated, the model, including all its artifacts and metadata, was saved at the model management component. This will provide a complete versioned, catalogued and packaged model with all information included so it can be deployed or retrained in future . 
+
+
+Once the end to end setup connection is established the real-time data is transmitted from the DU to the \emph{xApp} through E2 interface, and the trained model starts predicting future values (e.g., throughput). Based on the predicted values from the trained model, we will compare with the real time values being received and obtain its Root Mean Squared Error (RMSE) in the real-time. If the RMSE values exceeds a predefined RMSE threshold, indicating a drift, will make the flag value as 1 otherwise 0. The RMSE calculated array and the flag array being sent for the drift analysis, based on type of drift the system triggers an adaptation mechanism. In the live demonstration, We will showcase how the system detects different types of drift and apply the appropriate adaptation techniques, such as model retraining or replacement, to restore prediction accuracy. 
+
+% \section{Conclusion}
+
+
+
+\section*{Acknowledgments}
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{Ref}
+
+\end{document}
+
+
+

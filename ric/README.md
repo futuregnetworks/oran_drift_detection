@@ -20,3 +20,5 @@ docker compose up
 
 The xApps need `influxdb-client` inside the `python_xapp_runner` container
 (`pip install influxdb-client`) and `INFLUXDB_URL` / `INFLUXDB_TOKEN` set.
+
+`archive/` keeps earlier experiment variants (test copies, the upstream `kpm_mon_xapp.py`/`simple_mon_xapp.py` with InfluxDB imports, `realTimeData.py`).

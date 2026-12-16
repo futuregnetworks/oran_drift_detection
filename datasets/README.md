@@ -17,7 +17,7 @@ The drift experiment trains the LSTM on the 5–10 Mbps data and then streams 20
 Load into InfluxDB with `data-collection/influxdb/read_insert1.py`.
 
 ## `kpi_tsfm/` — operator cell KPIs
-`dataset_Only_KPIs_Final_v1.zip` contains one CSV (≈141 MB unzipped, 37 columns, 15-minute granularity):
+`dataset_Only_KPIs_Final_v1.zip` contains one CSV (zipped because GitHub rejects files over 100 MB; ≈141 MB unzipped, 37 columns, 15-minute granularity):
 handover attempts, cell/site code, cell-down %, DL PDCP volume, DL packet delay, DL PRB usage, VoLTE traffic,
 UL SINR, timing-advance distribution (TA0–TA9), CQI, DL modulation shares (16/64/256QAM),
 RRC/ERAB setup success rates and attempts, intra-frequency HO success rate.
@@ -25,19 +25,15 @@ RRC/ERAB setup success rates and attempts, intra-frequency HO success rate.
 > Note: the CSV has exactly 1,048,576 lines (Excel's row limit), so it may have been truncated when saved from Excel.
 
 ## `spotlight/` — gNB platform + radio telemetry with injected anomalies
-Only `sample/` (one 1-UE baseline capture: `platform.csv` = per-thread CPU stats, `radio.csv` = windowed radio KPI statistics) is in git.
-The full set (~815 MB) has this layout:
+`sample/` is one 1-UE baseline capture (`platform.csv` = per-thread CPU stats, `radio.csv` = windowed radio KPI statistics).
+The full set (~815 MB) is in `full/`:
 ```
-Spotlight/
+full/
 ├── Baseline/{1UE,5UE,7UE-Ping}/telco-2.csv.<start>...<end>.zip   (10-minute captures)
 └── Anomaly/{MAC/MAC2, NETWORK, PDCP, RADIO, MIXED/mixed1..6, MIXED/MIXED_SHORT}/{platform,radio}.csv
 ```
-Full download: **TODO — add link** (place it at `datasets/spotlight/full/`, which is git-ignored).
 
 ## TRACTOR — traffic classification KPIs (external)
-From [genesys-neu/TRACTOR](https://github.com/genesys-neu/TRACTOR) (MIT), used at commit `f2f052c`:
-```bash
-git clone https://github.com/genesys-neu/TRACTOR datasets/tractor
-git -C datasets/tractor checkout f2f052c
-```
+From [genesys-neu/TRACTOR](https://github.com/genesys-neu/TRACTOR) (MIT), included as the submodule `external/TRACTOR`
+(pinned at `f2f052c`): `git submodule update --init external/TRACTOR`.
 Cite: J. Groen et al., "TRACTOR: Traffic Analysis and Classification Tool for Open RAN," IEEE ICC 2024.

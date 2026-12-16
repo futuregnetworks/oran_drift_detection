@@ -12,16 +12,8 @@ venv/
 # node
 node_modules/
 
-# build artefacts / large binaries
-ran/docker/gnb
-ran/docker/srscu
-ran/docker/srsdu
+# logs
 *.log
-
-# full external datasets (see datasets/README.md)
-datasets/spotlight/full/
-datasets/tractor/
-*.pt
 
 # OS
 .DS_Store
