@@ -3,8 +3,6 @@
 Continuous-operation pipeline that detects **data/model drift** in an O-RAN network and **retrains the model automatically**
 using the O-RAN SC AI/ML Framework (AIMLFW, L release). Built for the AIMLFW hackathon at IIT Dharwad.
 
-Based on: V. Gudepu et al., "The drift handling framework for open radio access networks: An experimental evaluation," *Computer Networks*, vol. 243, 110290, 2024.
-
 ![Drift detection](docs/images/drift_detection.png)
 
 ## How it works
